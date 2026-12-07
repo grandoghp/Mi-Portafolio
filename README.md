@@ -1,38 +1,46 @@
-# 🚀 Portafolio Profesional de Simón
+# Simón · Portafolio de desarrollo
 
-Bienvenido a mi portafolio profesional, diseñado y desarrollado como proyecto principal para el **Parcial 2 de Desarrollo Web**. Este sitio web es una aplicación estática altamente interactiva, orientada a demostrar fuertes fundamentos en Frontend, diseño responsivo.
+Sitio personal con proyectos de desarrollo web, backend y videojuegos. Permite explorar el código de cada proyecto y conocer las tecnologías utilizadas.
 
-## 💻 Enlace del Proyecto (Deploy)
+**[Abrir portafolio](https://grandoghp.github.io/Mi-Portafolio/) · [Perfil de GitHub](https://github.com/grandoghp)**
 
-> Puedes visualizar el portafolio totalmente en vivo a través de GitHub Pages:
-> **[Ver Portafolio en Vivo](https://grandoghp.github.io/Mi-Portafolio/)**
+## Proyectos para explorar
 
-## 🛠️ Tecnologías Aplicadas
+| Proyecto | Qué puedes revisar |
+| --- | --- |
+| [Mesa de ayuda](https://github.com/grandoghp/mesa-ayuda) | Incidencias, historial, SQLite y pruebas HTTP. |
+| [Conciliador de inventario](https://github.com/grandoghp/conciliador-inventario) | Validación de CSV, comparación de existencias y pruebas de CLI. |
+| [Inventario en Kubernetes](https://github.com/grandoghp/inventory-k8s-app) | API con FastAPI, PostgreSQL, pruebas y despliegue con Docker y Kubernetes. |
+| [BodyRun](https://github.com/grandoghp/ABP-alimentacion) | Interfaz web, calculadoras y persistencia local con IndexedDB. |
+| [IS-TALLER](https://github.com/grandoghp/IS-TALLER) | Proyecto académico de gestión de productos. |
 
-El proyecto está construido bajo una arquitectura web limpia y escalable:
+## Ejecutar localmente
 
-- **HTML5 Semántico**: Estructuración clara de las diversas secciones (Carruseles, Red de Estudios, Proyectos, Habilidades).
-- **CSS3 Premium (Dark Theme)**: Implementación de diseño "Hegemónico" en tendencia para Startups usando *Glassmorphism* (Cristal ahumado), hover effects dinámicos (*Spotlights*) y cursores personalizados.
-- **JavaScript (Vanilla)**: Control de la lógica para el filtro de categorías en los proyectos, resaltados en barra de navegación y seguimiento avanzado del mouse.
-- **Bootstrap 5**: Sistema de cuadrículas (Grid system) que hace al sitio 100% responsivo para cualquier dispositivo celular o escritorio.
-
-### Librerías Externas Agregadas
-
-- **Three.js & Vanta.js**: Implementación de un fondo de red neuronal animado en 3D que reacciona a los movimientos del cursor del usuario.
-- **AOS (Animate On Scroll)**: Ejecuta una aparición suave y transiciones (*Fade-ins*) de tarjetas y elementos conforme el usuario hace scroll hacia abajo.
-- **Typed.js**: Efecto visual de programación automática y borrado en el encabezado principal del sitio.
-
-## 📂 Arquitectura de Archivos
-
-```text
-📁 Mi-Portafolio
-├── 📄 index.html      # Estructura principal de la web y librerías CDN
-├── 📁 css
-│   └── 📄 style.css   # Variables CSS y estilos de diseño avanzado
-└── 📁 js
-    └── 📄 main.js     # Script de inicialización, filtros e interacciones de sistema
+```sh
+git clone https://github.com/grandoghp/Mi-Portafolio.git
+cd Mi-Portafolio
 ```
 
-## 👨‍💻 Acerca del Desarrollador
+Abre `index.html` en el navegador. También puedes servir la carpeta con `python -m http.server 8000` y entrar a `http://localhost:8000`.
 
-Soy **Simón**, un apasionado estudiante de último grado de Ingeniería Informática con enfoque en el Desarrollo Web Full Stack y creador de lógicas asombrosas para Videojuegos a través de motores como Unity y herramientas con C# y Luau. ¡Atrévete a contactarme y conoce mis otros repositorios en este perfil de GitHub!
+No hay un paso de compilación. Bootstrap, Font Awesome, AOS, Typed.js y Vanta.js se cargan desde CDN y requieren conexión a Internet.
+
+## Organización
+
+```text
+index.html      Contenido, navegación y proyectos
+css/style.css   Tema oscuro, tarjetas y adaptación visual
+js/main.js      Filtros, navegación y efectos opcionales
+```
+
+## Decisiones de interfaz
+
+- Filtros por categoría para encontrar proyectos rápidamente.
+- Enlaces directos a repositorios con código y documentación.
+- Foco visible para navegación con teclado y etiquetas en los controles.
+- Texto inicial y fondo legibles aunque no carguen las animaciones.
+- Respeto por la preferencia de movimiento reducido.
+
+## Alcance
+
+El sitio nació como trabajo académico de Desarrollo Web y se mantiene como portafolio personal. Los proyectos sin enlace son referencias de trabajo en desarrollo. El acceso de contacto lleva al perfil de GitHub; no hay un servicio de envío de mensajes.

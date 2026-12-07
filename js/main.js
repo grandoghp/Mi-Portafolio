@@ -1,9 +1,11 @@
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // --- Cursor Personalizado ---
 const cursor = document.querySelector('.custom-cursor');
 const follower = document.querySelector('.cursor-follower');
 
 // Desactivar en pantallas pequeñas por seguridad
-if (window.innerWidth > 991) {
+if (window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
     document.addEventListener('mousemove', e => {
         if(cursor && follower) {
             cursor.style.left = e.clientX + 'px';
@@ -32,7 +34,7 @@ document.querySelectorAll('.custom-card').forEach(card => {
 
 // --- Typed JS (Efecto de Escritura) ---
 document.addEventListener('DOMContentLoaded', () => {
-    if (typeof Typed !== 'undefined') {
+    if (typeof Typed !== 'undefined' && !reducedMotion) {
         new Typed('.typed-text', {
             strings: [
                 "Estudiante de Ingeniería Informática.",
@@ -75,7 +77,7 @@ window.addEventListener('scroll', () => {
 
     navLinks.forEach(link => {
         link.classList.remove('active');
-        if (link.getAttribute('href').includes(current)) {
+        if (current && link.getAttribute('href') === `#${current}`) {
             link.classList.add('active');
         }
     });
@@ -84,7 +86,8 @@ window.addEventListener('scroll', () => {
 // --- Iniciar Vanta, AOS y Filtros ---
 document.addEventListener('DOMContentLoaded', () => {
     // Vanta.js
-    if (typeof VANTA !== 'undefined') {
+    if (typeof VANTA !== 'undefined' && !reducedMotion) {
+        try {
         VANTA.NET({
             el: "body",
             mouseControls: true,
@@ -101,11 +104,15 @@ document.addEventListener('DOMContentLoaded', () => {
             spacing: 18.00,
             showDots: true
         });
+        } catch (error) {
+            console.warn('El fondo animado no está disponible.', error);
+        }
     }
 
     // AOS
-    if (typeof AOS !== 'undefined') {
+    if (typeof AOS !== 'undefined' && !reducedMotion) {
         AOS.init({ once: true, offset: 50, duration: 800 });
+        document.body.classList.add('animations-ready');
     }
 
     // Filtros de Proyectos
@@ -113,21 +120,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const projectItems = document.querySelectorAll('.project-item');
 
     filterBtns.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
         btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
+            filterBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
 
             const filterValue = btn.getAttribute('data-filter');
 
             projectItems.forEach(item => {
-                if (filterValue === 'all' || item.classList.contains(filterValue)) {
-                    item.style.display = 'block';
-                    setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50);
-                } else {
-                    item.style.opacity = '0';
-                    item.style.transform = 'scale(0.8)';
-                    setTimeout(() => { item.style.display = 'none'; }, 300);
-                }
+                item.hidden = filterValue !== 'all' && !item.classList.contains(filterValue);
             });
         });
     });
